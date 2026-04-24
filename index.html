@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لـ زينب ❤️</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  background-size:cover;
+  background-position:center;
+  transition:1s;
+}
+
+body.start{
+  background-image:url("./love1.jpeg");
+}
+
+body.love{
+  background-image:url("./love2.jpeg");
+}
+
+/* اسم زينب */
+#name{
+  position:absolute;
+  top:20px;
+  font-size:40px;
+  color:white;
+  text-shadow:0 0 15px rgba(255,0,100,0.8);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{opacity:0.7}
+  to{opacity:1}
+}
+
+/* عنوان */
+h1{
+  color:white;
+  font-size:50px;
+}
+
+/* أزرار */
+button{
+  padding:18px 40px;
+  font-size:24px;
+  border:none;
+  border-radius:15px;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#222;
+  color:white;
+  position:absolute;
+}
+
+/* النص */
+#loveText{
+  display:none;
+  color:white;
+  font-size:26px;
+  width:70%;
+  line-height:1.8;
+}
+
+/* الدببة */
+#bears{
+  font-size:100px;
+  display:none;
+  margin-top:20px;
+  animation:hug 1s infinite alternate;
+}
+
+@keyframes hug{
+  from{transform:scale(1)}
+  to{transform:scale(1.1)}
+}
+
+/* قلوب */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  100%{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+
+<body class="start">
+
+<div id="name">💖 زينب 💖</div>
+
+<h1 id="title">كتبغيني؟ 😍</h1>
+
+<button id="yes">نعم 💘</button>
+<button id="no">لا 😏</button>
+
+<div id="loveText"></div>
+<div id="bears">🧸💞🧸</div>
+
+<audio id="music" src="ElGrandeToto_-_Blue_Love_Paroles_Traduction_FR.mp3"></audio>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const text = document.getElementById("loveText");
+const title = document.getElementById("title");
+const bears = document.getElementById("bears");
+const music = document.getElementById("music");
+
+const message = `
+زينب ❤️  
+كنبغيك حب ما عندو حتى حدود…  
+كنحس براسي معاك فحلم جميل ما بغيتش نفيق منو 💕  
+
+كل ضحكة منك كتسوى عندي الدنيا كاملة،  
+وكل لحظة معاك كنعيشها وكأنها أجمل لحظة فحياتي 💖  
+
+بغيت نبقى ديما معاك،  
+نضحكو، نحلمو، ونعيشو قصة حب ما تتنساش 💞
+`;
+
+function typeText(txt, i=0){
+  if(i < txt.length){
+    text.innerHTML += txt.charAt(i);
+    setTimeout(()=>typeText(txt, i+1), 40);
+  }
+}
+
+yes.onclick = () => {
+  document.body.classList.replace("start","love");
+
+  title.style.display="none";
+  yes.style.display="none";
+  no.style.display="none";
+
+  text.style.display="block";
+  bears.style.display="block";
+
+  music.play();
+
+  typeText(message);
+
+  hearts();
+};
+
+/* زر لا */
+no.onmouseover = () => {
+  const x = Math.random()*(window.innerWidth-150);
+  const y = Math.random()*(window.innerHeight-80);
+  no.style.left = x+"px";
+  no.style.top = y+"px";
+};
+
+/* قلوب */
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=["💖","❤️","💕","💘"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*30+20)+"px";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
